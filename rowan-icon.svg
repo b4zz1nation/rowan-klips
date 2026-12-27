@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 16 624 624"><title>Rowan</title><defs><linearGradient id="shade-face-shade" gradientUnits="userSpaceOnUse" x1="408.3" y1="0" x2="583.3" y2="0"><stop offset="0" stop-color="#EAD4C2"/><stop offset="0.2" stop-color="#E6D0C0"/><stop offset="0.4" stop-color="#E2CCBF"/><stop offset="0.6" stop-color="#DECABD"/><stop offset="0.8" stop-color="#DCC9BD"/><stop offset="1" stop-color="#DBC8BC"/></linearGradient><linearGradient id="shade-face-skin" gradientUnits="userSpaceOnUse" x1="81.6" y1="0" x2="555" y2="0"><stop offset="0" stop-color="#FFFFD7"/><stop offset="0.125" stop-color="#FFFFD7"/><stop offset="0.25" stop-color="#FFFFD7"/><stop offset="0.375" stop-color="#FFFED6"/><stop offset="0.5" stop-color="#FFFAD4"/><stop offset="0.625" stop-color="#FFF5D1"/><stop offset="0.75" stop-color="#FFEFCE"/><stop offset="0.875" stop-color="#FCEACB"/><stop offset="1" stop-color="#F8E6CA"/></linearGradient><linearGradient id="shade-crown-red" gradientUnits="userSpaceOnUse" x1="116.6" y1="0" x2="550" y2="0"><stop offset="0" stop-color="#FF6B41"/><stop offset="0.2" stop-color="#FF6B41"/><stop offset="1" stop-color="#EB5E3D"/></linearGradient><linearGradient id="shade-crown-panel" gradientUnits="userSpaceOnUse" x1="223.3" y1="0" x2="500" y2="0"><stop offset="0" stop-color="#FFF5B5"/><stop offset="0.2" stop-color="#FFF4B4"/><stop offset="0.4" stop-color="#FFF0B2"/><stop offset="0.6" stop-color="#FFEBB0"/><stop offset="0.8" stop-color="#FFE4AD"/><stop offset="1" stop-color="#FCE1AC"/></linearGradient><linearGradient id="shade-brim-red" gradientUnits="userSpaceOnUse" x1="145" y1="0" x2="581.6" y2="0"><stop offset="0" stop-color="#D85037"/><stop offset="0.4" stop-color="#D04E36"/><stop offset="1" stop-color="#B94633"/></linearGradient><linearGradient id="shade-brim-light" gradientUnits="userSpaceOnUse" x1="185" y1="0" x2="486.6" y2="0"><stop offset="0" stop-color="#FF995F"/><stop offset="0.2" stop-color="#FF985E"/><stop offset="0.4" stop-color="#FF965E"/><stop offset="0.6" stop-color="#FF915C"/><stop offset="0.8" stop-color="#FF8E5B"/><stop offset="1" stop-color="#FD8A5A"/></linearGradient></defs><g id="head" data-joint="343.9 633.3">
+        <g id="face">
+          <path id="face-shade" fill="url(#shade-face-shade)" d="M322.3 134.7C282.1 135 242 143.8 206.6 163.3C126.5 207.2 59.7 317.4 62.5 409.3C67.1 555.7 210.9 676.5 355 663C402.9 658.6 448.8 639.3 489.3 613.9C577.4 558.9 616.8 488.2 607.7 383.9C604.5 347 596.6 309.5 579.1 276.6C531.9 187.7 420.6 133.8 322.3 134.7Z"/>
+          <path id="face-skin" fill="url(#shade-face-skin)" d="M306.2 136.6C269.3 136.4 232.5 144.4 200.1 162.2C123.1 204.4 62.9 308 64.7 395.8C67.6 529.2 193.4 642.1 325.3 635.5C372.9 633.1 418.2 614.9 457.1 588C532.8 535.6 567.3 463.8 561.8 372C559.6 336.7 551.8 301.7 534.9 270.3C491.1 188.8 397.7 137.2 306.2 136.6Z"/>
+        </g>
+        <g id="cheeks">
+          <g id="cheek-left">
+            <path id="cheek-left-blush" fill="#FFE6B1" d="M171.9 435.2C114.5 435 115.3 466.7 172 467C228.8 467.3 228.6 435.4 171.9 435.2Z"/>
+            <path id="freckle-left-1" fill="#F4AB71" d="M154.8 442.1C148.3 442.1 148.5 452 154.9 452.1C161.4 452.1 161.3 442.2 154.8 442.1Z"/>
+            <path id="freckle-left-2" fill="#F4AB71" d="M175.9 436.2C169.4 436.2 169.5 446.2 175.9 446.2C182.4 446.2 182.3 436.3 175.9 436.2Z"/>
+            <path id="freckle-left-3" fill="#F4AB71" d="M193 448.2C186.5 448.2 186.6 458.2 193 458.2C199.5 458.2 199.4 448.3 193 448.2Z"/>
+          </g>
+          <g id="cheek-right">
+            <path id="cheek-right-blush" fill="#FBD0A7" d="M506.9 435.1C448.9 435.5 450 467.4 507.5 467.1C566.2 466.7 564.7 434.8 506.9 435.1Z"/>
+            <path id="freckle-right-1" fill="#D79866" d="M489.7 442.2C483.1 442.2 483.3 452.2 489.9 452.2C496.4 452.2 496.2 442.2 489.7 442.2Z"/>
+            <path id="freckle-right-2" fill="#D6996A" d="M510.9 436.1C504.4 436.1 504.7 446.1 511.2 446.1C517.8 446 517.5 436.1 510.9 436.1Z"/>
+            <path id="freckle-right-3" fill="#D6996B" d="M528.6 447.9C522 448 522.4 458 528.9 457.9C535.6 457.9 535.2 447.9 528.6 447.9Z"/>
+          </g>
+        </g>
+        <g id="hair">
+          <g id="hair-left">
+            <path id="hair-left-fill" fill="#9B5B31" d="M66.8 384.2L124.9 335L166.6 240.8L251.9 198.5L184.6 167.6L130.2 195.8L82 256.8Z"/>
+            <path id="hair-left-ink" fill="#40312F" fill-rule="evenodd" d="M63.1 391.2L131.3 339.7L172.4 246.3L259.9 198.4L184.4 159.6L125.1 189.6L74.6 253.8ZM89.4 259.9L135.3 201.9L184.8 175.6L243.9 198.6L160.8 235.2L118.5 330.2L70.6 377.1Z"/>
+          </g>
+          <g id="hair-right">
+            <path id="hair-right-fill" fill="#523C2E" d="M503.2 198.4L583.2 326.1L596.1 356.5L589.5 231.9L538.6 190.7Z"/>
+            <path id="hair-right-ink" fill="#40312F" fill-rule="evenodd" d="M498.6 196.5L578.7 328.4L597.2 361.4L594 229.6L539.7 185.9ZM537.4 195.6L585.1 234.2L595 351.6L587.6 323.8L507.8 200.3Z"/>
+          </g>
+        </g>
+        <g id="face-outline">
+          <path id="face-outline-ink" fill="#40312F" fill-rule="evenodd" d="M331.4 123.3C223.8 124.3 143.9 170.9 89.9 264C69.9 298.4 55.1 336.8 50.7 376.6C38 490.1 106 594.7 203.4 647.8C247.2 671.7 296.8 686.4 347 684.9C403.8 683.1 456.5 660.2 502.9 628.7C547.3 598.6 588 559.5 609.8 509.7C628.4 467 631.4 420 626.1 374.2C621.5 334.7 610.9 294.9 590.3 260.6C576.9 238.2 559.7 218.4 540.2 201.1C482.7 150 408.3 122.6 331.4 123.3ZM316.8 145.7C404.9 145.4 516.1 200.2 560.1 278.3C579.9 313.3 586.7 354.2 589.1 393.8C595.6 500.8 551.4 561.4 457.8 608.3C423.9 625.3 387.2 638.1 349.4 642.3C247.6 653.6 154.5 597.6 105.7 509.6C88.3 478.1 76.5 443.2 75.5 406.9C74.9 386.8 77.7 366.8 83.3 347.5C100.8 286.5 154 209.4 208.2 175.6C240.7 155.4 278.6 145.8 316.8 145.7Z"/>
+        </g>
+        <g id="eyes">
+          <g id="eye-left" data-joint="274.8 395.4">
+            <path id="eye-left-ink" fill="#40312F" d="M274.8 361.4C243.2 361.4 243.1 429.4 274.8 429.4C306.5 429.4 306.5 361.4 274.8 361.4Z"/>
+            <path id="eye-left-glint" fill="#FFFFE0" d="M267.8 377.4C258.8 377.4 258.8 391.4 267.8 391.4C276.8 391.4 276.9 377.4 267.8 377.4Z"/>
+            <path id="eyelid-left" fill="#40312F" d="M233.1 361.4L319 363.4L318.6 381.4L232.7 379.4Z"/>
+          </g>
+          <g id="eye-right" data-joint="428.9 395.4">
+            <path id="eye-right-ink" fill="#40312F" d="M428.9 361.5C397.1 361.4 397.1 429.4 429 429.4C460.7 429.3 460.6 361.5 428.9 361.5Z"/>
+            <path id="eye-right-glint" fill="#FFF5D9" d="M421.9 377.4C412.8 377.4 412.8 391.4 421.8 391.4C430.9 391.4 430.9 377.4 421.9 377.4Z"/>
+            <path id="eyelid-right" fill="#40312F" d="M387 361.4L473.2 363.5L472.8 381.5L386.6 379.4Z"/>
+          </g>
+        </g>
+        <g id="brows">
+          <g id="brow-left" data-joint="275.9 341.8">
+            <path id="brow-left-ink" fill="#40312F" d="M321.4 360.1C304.6 356.4 288.2 350.9 271 349.1C257 347.6 242.9 348.8 228.9 348.5L229.3 326.5C244.4 326.8 259.6 325.6 274.7 327.3C292.3 329.3 309 334.8 326.2 338.7Z"/>
+          </g>
+          <g id="brow-right" data-joint="428 341.9">
+            <path id="brow-right-ink" fill="#40312F" d="M377.4 338.7C394.7 334.8 411.5 329.4 429.2 327.4C444.5 325.7 459.8 326.9 475.1 326.6L475.5 348.6C460.8 348.9 446.2 347.6 431.6 349.3C414.7 351.2 398.7 356.5 382.2 360.2Z"/>
+          </g>
+        </g>
+        <g id="mouth" data-joint="352.3 491">
+          <path id="mouth-ink" fill="#40312F" d="M300.5 481.4C318.3 480.7 336.1 479.2 354 479.4C370.3 479.5 386.4 481.2 402.6 482.2L401.4 502.2C385.5 501.2 369.7 499.5 353.8 499.4C336.3 499.2 318.8 500.7 301.3 501.4Z"/>
+        </g>
+        <g id="cap" data-joint="335.8 239.4">
+          <g id="cap-crown">
+            <path id="crown-red" fill="url(#shade-crown-red)" d="M111.7 260.6L96.7 186.7L106.4 130.8L140.2 92.3L229.4 63.1L357.1 63.6L478.9 81.2L544.2 117.2L567.6 168.3L565.4 248.5Z"/>
+            <path id="crown-panel" fill="url(#shade-crown-panel)" d="M208.8 233.5L223.1 116.1L277.1 69.6L385.3 72.9L470.9 97.8L506.4 152.2L513.9 242.8Z"/>
+            <path id="crown-panel-ink" fill="#40312F" fill-rule="evenodd" d="M204.3 237.4L217.8 113.3L275.1 63.9L386.2 67L474.4 92.9L512 150.2L518.3 247ZM509.5 238.7L500.7 154.1L467.3 102.6L384.4 78.8L279.1 75.2L228.4 118.9L213.4 229.6Z"/>
+            <path id="crown-light" fill="#FFC67C" d="M113.4 185.5C121 162.2 118 139.7 134.6 119.5C140.4 112.4 147.6 107.1 156 103.5C167.1 98.7 179.1 96.7 190 91.5L194.2 100.6C183.2 105.8 171.1 107.9 159.9 112.7C153 115.6 147 120 142.3 125.8C127.8 143.6 129.7 167.6 122.9 188.5Z"/>
+            <path id="crown-ink" fill="#40312F" fill-rule="evenodd" d="M104.3 270L84.7 186.9L95.6 125.7L133.6 82.3L227.5 51.2L358 51.7L482.7 69.8L553 109L579.4 165.9L573.9 257ZM557 240L555.8 170.7L535.5 125.4L475.1 92.6L356.2 75.6L231.2 74.9L146.9 102.3L117.2 136L108.7 186.6L119.2 251.2Z"/>
+            <path id="cap-button" fill="#40312F" d="M336.7 43.8C295.1 43.7 300.8 75.7 342.9 75.8C384 75.9 378.8 43.9 336.7 43.8Z"/>
+          </g>
+          <g id="badge" data-joint="402.7 149.4">
+            <path id="leaf-left" fill="#448563" d="M331.8 144.3C303.9 143.9 340.7 191.2 367.9 191C395.7 190.9 358.2 144.6 331.8 144.3Z"/>
+            <path id="leaf-right" fill="#439B70" d="M422.5 125.7C393.6 125.4 351.5 172.6 382.6 172.9C398 173.1 418.6 160.3 427.7 148.4C434.1 140 437.5 125.9 422.5 125.7Z"/>
+            <path id="stem" fill="#438262" d="M370.3 196.4C371.7 182.6 368.2 173.3 378.8 161.3C381.9 157.8 385.6 154.9 388.6 151.3L394.7 156.4C391.8 160 388.2 162.9 385.1 166.3C376.6 175.6 379.5 185.8 378.3 197.2Z"/>
+          </g>
+          <g id="cap-brim">
+            <path id="brim-red" fill="url(#shade-brim-red)" d="M126.7 231.5L148.4 265.2L385.1 279.7L577.3 274L603.4 254.4L558.2 229.1L300.4 216.2Z"/>
+            <path id="brim-fold" fill="#40312F" d="M105.5 252.8L571.2 240.4L571.7 256.3L105.9 268.7Z"/>
+            <path id="brim-light" fill="url(#shade-brim-light)" d="M158.9 237.1C269.7 238.8 380.6 241 491.4 243.3L491.2 253.3C380.4 251 269.6 248.8 158.7 247.1Z"/>
+            <path id="brim-ink" fill="#40312F" fill-rule="evenodd" d="M117.7 227.1L143.4 273.8L385 289.7L580.6 283.5L613.4 253.8L561 219.5L300.2 206.2ZM300.6 226.2L555.5 238.7L593.5 255.1L574 264.6L385.3 269.7L153.5 256.6L135.7 235.9Z"/>
+          </g>
+        </g>
+      </g></svg>
