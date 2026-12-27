@@ -72,14 +72,20 @@
         </g>
       </defs>
       <g id="sf-sky" aria-hidden="true">
+        <g id="sf-wind" stroke="#d1ebff" stroke-width="8" stroke-linecap="round" fill="none">
+          <path d="M-505-188l-118-64m31 47-73-37M493-108l136-47m8-30 58-21M-554 176l-126 62M526 200l106 58"/>
+        </g>
+        <path id="sf-trail" stroke="#c0ddff" stroke-width="9" stroke-dasharray="27 23" fill="none" stroke-linecap="round"/>
         <use id="sf-west" href="#cloud-shape"/>
         <use id="sf-east" href="#cloud-shape"/>
-        <path id="sf-trail" stroke="#c0ddff" stroke-width="9" stroke-dasharray="27 23" fill="none" stroke-linecap="round"/>
       </g>
       <g id="sf-arrival">
         <g aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
-          <g id="sf-jet">
-            <use href="#paper-plane" transform="translate(-818 -342)"/>
+          <g id="sf-jet" stroke="${ink}" stroke-width="31">
+            <path id="sf-keel" fill="#8db4f5"/>
+            <path id="sf-far" fill="#c4daff"/>
+            <path id="sf-fold" fill="#8db4f5" stroke-width="22"/>
+            <path id="sf-near" fill="#fff"/>
           </g>
           <g id="sf-rider">
             <ellipse rx="154" ry="18" fill="#1c4489" opacity=".23"/>
@@ -156,7 +162,7 @@
   const arrival=get('arrival'),head=get('head'),jet=get('jet'),rider=get('rider');
   const box=get('case'),lid=get('lid'),closed=get('closed'),accounts=get('accounts');
   const gaze=get('gaze'),blink=get('blink'),trail=get('trail');
-  const west=get('west'),east=get('east');
+  const west=get('west'),east=get('east'),wind=get('wind');
   const limbs=[0,1].map(i=>[get('leg'+i),get('arm'+i),get('hand'+i)]);
   const set=(el,k,v)=>el.setAttribute(k,v);
   const pose=(el,x,y,s=1,angle=0)=>set(el,'transform',`translate(${x} ${y}) rotate(${angle}) scale(${s})`);
@@ -198,25 +204,58 @@
     set(blink,'transform',`translate(0 378) scale(1 ${1-.95*b}) translate(0 -378)`);
   }
 
+  // Project a folded dart around the seat. Its longitudinal axis starts
+  // pointing right (+X) and ends pointing straight at the viewer (+Z).
+  const panels=['keel','far','fold','near'].map(get);
+  function turnPlane(turn,approach,lift){
+    const yaw=(1-turn)*PI/2;
+    const pitch=.30-.018*turn-.09*lift;
+    const sy=sin(yaw),cy=cos(yaw),sp=sin(pitch),cp=cos(pitch);
+    const camera=4300-2080*approach;
+    function project(span,forward,down){
+      const lateral=span*cy+forward*sy;
+      const depth=forward*cy-span*sy;
+      const perspective=camera/(camera-depth*cp+down*sp);
+      return [lateral*perspective,(depth*sp+down*cp)*perspective];
+    }
+    const nose=project(0,894,0);
+    const root=project(0,-495,0);
+    const keel=project(0,-265,351);
+    const left=project(-90,-495,-40);
+    const right=project(90,-495,-40);
+    const span=991-(compact?180*turn:0);
+    const port=project(-span,-697,-68);
+    const starboard=project(span,-697,-68);
+    // Draw the underside first, then both paper surfaces around the center fold.
+    const corners=[[root,keel],[right,starboard],[left,root,right],[port,left]];
+    panels.forEach((panel,i)=>set(panel,'d','M'+nose+'L'+corners[i].join('L')+'Z'));
+  }
+
   function draw(t){
     const motion=!reduced.matches;
     const float=motion?sin(t*2.1):0;
-    const dive=ease(t,0,1.6),approach=ease(t,.72,2.63);
-    const bank=sin(PI*dive),level=sin(PI*approach);
-    const lift=ease(t,2.06,3.07);
+    const dive=ease(t,0,1.68),turn=ease(t,.83,1.83);
+    const approach=ease(t,1.34,2.72);
+    const bank=sin(PI*turn);
+    const lift=ease(t,2.28,3.07);
     const unfold=ease(t,2.88,3.66);
     const settle=sin(PI*clamp((t-3.54)/.46));
-    const size=.155+.24*dive+.605*approach+.036*sin(PI*ease(t,2.18,2.83));
-    const x=w/2+(-.66*edgeX+bank*edgeX*.26)*(1-dive)+edgeX*.18*level;
-    const y=mix(h/2-edgeY-55,lap-92,dive)+92*approach+82*level+float*7;
-    const roll=17*bank-10*level+float*.48;
+    const rush=sin(PI*approach);
+    const size=.155+.265*dive+.58*approach+.018*sin(PI*ease(t,2.33,2.89));
+    const x=w/2-edgeX*.67*(1-ease(t,.26,1.81));
+    const y=mix(h/2-edgeY-55,lap-141,dive)+141*approach+float*7;
+    const roll=17*sin(PI*ease(t,0,1.08))-13*bank+float*.48;
     pose(arrival,x,y,size,roll);
     const skyX=Math.min(edgeX,1060);
-    pose(west,w/2-skyX*.82-32-(1-approach)*115,h*.25+float*13,.87+.18*approach);
-    pose(east,w/2+skyX*.71-71+(1-approach)*150,h*(compact ? .32 : .43)-float*17,.67+.16*approach);
-    trail.style.opacity=1-ease(t,1.4,2.24);
-    if(t<2.24)set(trail,'d',`M${w/2-edgeX*.69} ${h/2-edgeY-50} Q${x-edgeX*.54} ${y-95} ${x} ${y}`);
-    pose(jet,0,5,.78+approach*.066,-2*level+float*.74);
+    pose(west,w/2-skyX*(.5+.32*approach)-32,h*(.33-.08*approach)+float*13,.58+.47*approach);
+    pose(east,w/2+skyX*(.39+.32*approach)-71,h*(compact ? .32 : .365)-float*17,.44+.39*approach);
+    // Short streaks fan out from the flight path as the plane closes in.
+    wind.style.opacity=.84*rush*rush;
+    pose(wind,w/2,h*.49,(compact ? .52 : .65)+approach*(compact ? .61 : .87));
+    trail.style.opacity=1-ease(t,1.18,1.84);
+    if(t<1.84)set(trail,'d',`M${w/2-edgeX*.69} ${h/2-edgeY-50} Q${x-edgeX*.42} ${y-68} ${x} ${y}`);
+    pose(jet,0,5,.78+approach*.066,-3*bank+float*.74);
+    if(!settled)turnPlane(turn,approach,lift);
     pose(rider,0,0,bodyScale);
     pose(head,0,-460+float*4,1,-.4*roll+1.6*float-5*sin(PI*lift));
     look(t);
@@ -235,8 +274,10 @@
     for(const [i,[leg,arm,hand]] of limbs.entries()){
       const s=i?1:-1;
       const kick=motion?sin(t*4.6+i*1.7)*(1-approach):0;
-      const foot=s*(120+kick*43)-37;
-      set(leg,'d',`M${s*69} -32 Q${s*148-84} 147 ${foot} ${330+kick*33}l72 -8`);
+      const foot=s*(120-16*turn+kick*35)-37*(1-turn);
+      const toe=mix(72,s*53,turn);
+      const ankle=330+kick*27-(compact?133:103)*turn;
+      set(leg,'d',`M${s*69} -32 Q${s*148-84*(1-turn)} 147 ${foot} ${ankle}l${toe} -8`);
       const hx=s*(470+8*unfold),hy=5-246*lidHeight;
       pose(hand,hx,hy,1.06+.92*(1-lift));
       const ax=hx*scale/bodyScale,ay=(hinge+hy*scale)/bodyScale;
