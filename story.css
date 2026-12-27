@@ -1,13 +1,11 @@
 * { box-sizing:border-box }
-:root { background:#2f7bf0; color:#fff; font-family:"Trebuchet MS",Arial,sans-serif; --cream:#fff7ca; --ink:#40312f; --travel:clamp(1150px,235svh,2600px) }
+:root { background:#2f7bf0; color:#fff; font-family:"Trebuchet MS",Arial,sans-serif; --cream:#fff7ca; --ink:#40312f; overflow:hidden; overscroll-behavior-y:none }
 body,h1,h2,p { margin:0 }
-#intro { position:relative; height:calc(100dvh + var(--travel) * 3.06); overflow-anchor:none }
-.scene { position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; overflow:clip; isolation:isolate }
-.stop { position:absolute; left:0; width:1px; height:1px; pointer-events:none }
-#about { top:calc(var(--travel) * 1.1) }
-#trip { top:calc(var(--travel) * 2) }
-#videos { top:calc(var(--travel) * 2.6) }
-#socials { top:calc(var(--travel) * 3.06) }
+#intro { position:relative }
+#intro, #rk-strip { touch-action:pan-x pinch-zoom }
+.scene { position:relative; height:100vh; height:100dvh; overflow:hidden; overflow:clip; isolation:isolate }
+.stop { position:absolute; top:0; left:0; width:1px; height:1px; pointer-events:none }
+#social-flight.entering ~ :is(.previous-scene,.back) { visibility:hidden }
 #social-flight { position:absolute; inset:0 0 max(66px,8vh); pointer-events:none }
 #social-flight svg { display:block; width:100%; height:100%; overflow:visible }
 #social-flight.case-open .social-account { pointer-events:visiblePainted; outline:none; touch-action:manipulation }
@@ -83,7 +81,6 @@ h2 { font-size:clamp(22px,3.55cqw,53px); line-height:1.11; letter-spacing:-.03em
   .onward svg { width:20px; height:22px }
 }
 @media(prefers-reduced-motion:reduce) {
-  :root { --travel:100svh }
   .onward path {animation:none}
 }
 @media (prefers-reduced-motion:no-preference) {

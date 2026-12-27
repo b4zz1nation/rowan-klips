@@ -261,6 +261,7 @@
     look(t);
     if(settled && t>=4)return;
     settled=t>=4;
+    scene.classList.toggle('entering',!settled);
     // Project the case from Rowan's lap toward the viewer. Hands stay on the rim.
     const scale=mix(.31,1,lift);
     const hinge=mix(-49,compact?202:213,lift)-10*settle;
@@ -305,6 +306,7 @@
     if(active===on)return;
     active=on;
     scene.hidden=!on;
+    if(!on)scene.classList.remove('entering');
     cancelAnimationFrame(frame);
     if(on){
       measure();
@@ -330,5 +332,5 @@
     cancelAnimationFrame(frame);
     if(active){start=performance.now()-4000;tick(performance.now())}
   });
-  window.rowanSocials={show};
+  window.rowanSocials={show,get entering(){return active && !settled}};
 })();

@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2f7bf0">
   <title>Rowan Klips</title>
+  <script>
+    // Only refresh resets the story. Fresh anchor links and video returns still work.
+    if ('scrollRestoration' in history) history.scrollRestoration='manual';
+    if (performance.getEntriesByType('navigation')[0]?.type==='reload') {
+      const startURL=new URL(location.href);
+      startURL.hash='';
+      startURL.searchParams.delete('ep');
+      try {history.replaceState(null,'',startURL)} catch {}
+    }
+  </script>
   <meta name="description" content="Ako nga po pala si Rowan. Trip kong gumawa ng mga kwento at video. Tara, manood tayo!">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rowan Klips">
@@ -13,7 +23,7 @@
   <meta property="og:image:alt" content="Si Rowan sa tabi ng pulang pinto sa gitna ng palayan">
   <link rel="icon" href="rowan-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="story.css?v=16">
+  <link rel="stylesheet" href="story.css?v=18">
   <link rel="preload" href="rowan-profile.png" as="image">
   <link rel="stylesheet" href="reels.css?v=14">
 </head>
@@ -95,7 +105,7 @@
   <script src="flight.js?v=14"></script>
   <script src="episodes.js?v=13"></script>
   <script src="reels.js?v=14"></script>
-  <script src="socials.js?v=17"></script>
-  <script src="story.js?v=16"></script>
+  <script src="socials.js?v=18"></script>
+  <script src="story.js?v=18"></script>
 </body>
 </html>

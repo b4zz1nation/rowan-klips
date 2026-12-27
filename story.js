@@ -1,8 +1,5 @@
 (() => {
   'use strict';
-  // Our anchors position a fixed-height scene. Avoid restoring stale pixel
-  // offsets after the viewport changes from landscape to portrait.
-  if ('scrollRestoration' in history) history.scrollRestoration='manual';
   const $ = selector => document.querySelector(selector);
   const hero = window.rowanIntro;
   const scene = $('.scene'), stage = $('#stage'), art = $('#stage > svg');
@@ -48,7 +45,7 @@
       el.style.opacity=1-ease(k,.46,1);
     });
   }
-  let maxScroll, position = 0, desired = 0, raf = 0, last = 0, done = false;
+  let position=0,raf=0,done=false;
   let nameBox, destination, started = false;
 
   // Reuse the source paths and gradient definitions, omitting the actor's live transforms.
@@ -116,7 +113,6 @@
   window.addEventListener('rowan-finished',()=>buttons(true));
 
   function measure() {
-    maxScroll = Math.max(1, $('#intro').offsetHeight - scene.offsetHeight);
     // Measure in the same coordinates as the original lettering so the very
     // same SVG word settles into the heading, including across a resize.
     const m = art.getScreenCTM();
@@ -146,7 +142,7 @@
     const amount = clamp((p-exitPoint)/(1-exitPoint));
     const fade = ease(amount,.02,.79);
     const text = ease(amount,.08,.91);
-    controls.inert = p > .055;
+    controls.inert = !!raf || p > .055;
     controls.style.opacity = 1-ease(p,0,.055);
     const aboutCue=ease(amount,.8,1)*(1-ease(scatterAt,0,.1));
     const flightCue=ease(airborne,.89,1)*(1-ease(leaving,0,.13));
@@ -165,11 +161,11 @@
     }
     previous=p;
     const revealed=atSocials ? 0 : ease(leaving,.47,.98);
-    cue(toTrip,aboutCue);
-    cue(toVideos,flightCue);
-    cue(toSocials,ease(revealed,.75,1));
+    cue(toTrip,raf?0:aboutCue);
+    cue(toVideos,raf?0:flightCue);
+    cue(toSocials,raf?0:ease(revealed,.75,1));
     cue(previousVideos,atSocials?1:0);
-    cue(back,atSocials?1:Math.max(aboutCue,flightCue,ease(revealed,.75,1)));
+    cue(back,raf?0:atSocials?1:Math.max(aboutCue,flightCue,ease(revealed,.75,1)));
     back.classList.toggle('side',!atSocials);
     bio.setAttribute('aria-hidden', amount<.7 || scatterAt>.24?'true':'false');
     bio.style.visibility = amount>0 && scatterAt<.57?'visible':'hidden';
@@ -182,7 +178,7 @@
     gallery.style.visibility=revealed>0?'visible':'hidden';
     gallery.style.opacity=revealed;
     gallery.style.transform='translateY('+(1-revealed)*14+'vh)';
-    const hide=revealed<.72;
+    const hide=!!raf || revealed<.72;
     if(gallery.inert!==hide){
       gallery.inert=hide;
       gallery.setAttribute('aria-hidden',String(hide));
@@ -208,52 +204,52 @@
     }
   }
 
-  // The flying portion occupies the last 67% of the scatter-to-title range.
-  // Use elapsed time to keep a full crossing near 3.7s even on a fast swipe.
-  const flightStart=1.2+.69*.33, flightEnd=1.89;
-  const flightRate=3700/(flightEnd-flightStart);
-  let departing, arriving;
-  function update(now) {
-    const dt = Math.min(50, Math.max(1,now-last));
-    last=now;
-    const delta=desired-position;
-    // Smooth wheel detents and let a single anchor click play the whole scene.
-    const speed=position>=2.6 ? 670 : position<1 ? 3540 :
-      delta>0 && position>=flightStart && position<flightEnd ? flightRate :
-      delta>0 && position>=2.12 ? 3470 : 2370;
-    const limit=dt/speed;
-    position+=Math.sign(delta)*Math.min(limit,Math.abs(delta)*(1-Math.exp(-dt/68)));
-    if (Math.abs(desired-position)<.0003) position=desired;
-    paint(position);
-    raf=position!==desired ? requestAnimationFrame(update) : 0;
+  // Stops are scene poses, independent of document height and scroll distance.
+  const stops=['#intro','#about','#trip','#videos','#socials'];
+  let current=0,departing,arriving;
+  function busy(){
+    return !done || raf || departing || window.rowanSocials.entering ||
+      curtain?.playState==='running';
   }
-  function track(immediate=false) {
-    desired = end*clamp(window.scrollY/maxScroll);
-    if (motion.matches) desired=desired<.6?0:desired<1.55?1.1:desired<2.36?2:desired<socialStart?2.6:end;
-    const active=desired>=socialStart ? '#socials' : desired>=2.58 ? '#videos' :
-      desired>=1.89 && desired<=2.12 ? '#trip' :
-      desired>=1 && desired<=1.2 ? '#about' :
-      desired===0 && location.hash && location.hash!=='#pose' ? '#intro' : null;
-    if (active && active!==location.hash) {
-      try {history.replaceState(null,'',active)} catch {}
-    }
-    if (immediate || motion.matches) {
-      cancelAnimationFrame(raf); raf=0;
-      position=desired; paint(position);
-    } else if (!raf && desired!==position) {
-      last=performance.now();
+  function drawAt(value){
+    position=value;
+    paint(value);
+  }
+  // Each pair skips the empty space between the original storyboard poses.
+  // Keep the paper-plane crossing at 3.7 seconds after the About scatter.
+  const segments=[
+    {start:0, end:1, forward:3500},
+    {start:1.2, end:1.89, forward:4250, reverse:1550},
+    {start:2.12, end:2.6, forward:1450, reverse:1050}
+  ];
+  function transition(from,to){
+    const forward=to>from;
+    const start=performance.now();
+    const part=Math.min(from,to);
+    const segment=segments[part];
+    const duration=forward ? segment.forward : segment.reverse;
+    function update(now){
+      const elapsed=Math.max(0,now-start);
+      if(elapsed>=duration || motion.matches){
+        raf=0;
+        drawAt(anchors[stops[to]]);
+        return;
+      }
+      let progress=elapsed/duration;
+      if(!forward) progress=1-progress;
+      if(forward && part===1){
+        progress=elapsed<550 ? .33*elapsed/550 : .33+.67*(elapsed-550)/3700;
+      }
+      drawAt(segment.start+(segment.end-segment.start)*progress);
       raf=requestAnimationFrame(update);
     }
+    raf=requestAnimationFrame(update);
   }
   function returnToTop() {
-    if (departing) return;
-    cancelAnimationFrame(raf);
-    raf=0;
     const reset=()=>{
       departing?.cancel();
       departing=null;
-      window.scrollTo({top:0,behavior:'instant'});
-      track(true);
+      drawAt(0);
       if (motion.matches) return;
       buttons(false);
       hero.returnHome();
@@ -270,39 +266,102 @@
     ],{duration:155,easing:'ease-in',fill:'forwards'});
     departing.onfinish=reset;
   }
-  function jump(hash) {
-    try { history.replaceState(null,'',hash); } catch {}
-    if(hash==='#intro') return returnToTop();
+  function cleanAddress(){
+    const url=new URL(location.href);
+    if(!url.hash && !url.searchParams.has('ep'))return;
+    url.hash='';
+    url.searchParams.delete('ep');
+    try {history.replaceState(null,'',url)} catch {}
+  }
+  function go(to){
+    if(to<0 || to>=stops.length || to===current || busy())return;
+    const from=current;
+    current=to;
+    cleanAddress();
     arriving?.cancel();
-    const target = anchors[hash] ?? 0;
-    window.scrollTo({top:Math.round(target*maxScroll/end),behavior:'instant'});
-    track(hash==='#pose' || hash==='#socials' || (socialsVisible && hash==='#videos'));
-    if(hash==='#pose') {hero.finish();buttons(true);}
+    if(to===0)return returnToTop();
+    if(motion.matches || from===4 || to===4 || Math.abs(to-from)>1){
+      drawAt(anchors[stops[to]]);
+    }else transition(from,to);
+  }
+  function skipIntro(){
+    if(current!==0 || done || departing)return;
+    cleanAddress();
+    hero.finish();
   }
   [skip,explore,back,toTrip,toVideos,toSocials,previousVideos].forEach(link=>link.addEventListener('click',ev=>{
-    if(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    if(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey)return;
     ev.preventDefault();
-    jump(link.hash);
+    if(link===skip)skipIntro();
+    else go(stops.indexOf(link.hash));
   }));
-  window.addEventListener('keydown',ev=>{
-    if (ev.key==='Escape' && !done) jump('#pose');
-  });
-  window.addEventListener('hashchange',()=>jump(location.hash));
-  window.addEventListener('scroll',()=>{
-    if(departing) return;
-    if(window.scrollY>0) arriving?.cancel();
-    track();
+
+  // A wheel gesture can emit dozens of events, including a momentum tail.
+  // Consume the entire burst, even if the animation ends partway through it.
+  let wheelTime=-Infinity,wheelDelta=0,wheelUsed=false;
+  window.addEventListener('wheel',ev=>{
+    if(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.defaultPrevented ||
+       Math.abs(ev.deltaY)<=Math.abs(ev.deltaX))return;
+    ev.preventDefault();
+    const now=performance.now();
+    if(now-wheelTime>165){
+      wheelDelta=0;
+      wheelUsed=false;
+    }
+    wheelTime=now;
+    if(wheelUsed || busy()){
+      wheelUsed=true;
+      return;
+    }
+    wheelDelta+=ev.deltaY*(ev.deltaMode===1?16:ev.deltaMode===2?innerHeight:1);
+    if(Math.abs(wheelDelta)<10)return;
+    wheelUsed=true;
+    go(current+Math.sign(wheelDelta));
+  },{passive:false});
+
+  // Leave horizontal swipes to the native reel strip and preserve pinch zoom.
+  let touch=null;
+  window.addEventListener('touchstart',ev=>{
+    touch=ev.touches.length===1 && !busy() ? ev.touches[0] : null;
   },{passive:true});
-  window.addEventListener('resize',()=>{
-    const ratio = desired/end;
-    measure();
-    window.scrollTo({top:Math.round(maxScroll*ratio),behavior:'instant'});
-    paint(position);
-    track();
+  window.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+  window.addEventListener('touchend',ev=>{
+    const start=touch;
+    touch=null;
+    if(!start || ev.touches.length || ev.defaultPrevented)return;
+    const finish=ev.changedTouches[0];
+    const dy=start.clientY-finish.clientY,dx=start.clientX-finish.clientX;
+    if(Math.abs(dy)>=32 && Math.abs(dy)>Math.abs(dx)*1.2){
+      if(ev.cancelable)ev.preventDefault();
+      go(current+Math.sign(dy));
+    }
+  },{passive:false});
+  window.addEventListener('keydown',ev=>{
+    if(ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey ||
+       ev.target.closest('input,select,textarea,[contenteditable]'))return;
+    if(ev.key==='Escape')return skipIntro();
+    if(ev.key===' ' && ev.target.closest('button,a,[role="link"]'))return;
+    const direction={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':ev.shiftKey?-1:1}[ev.key];
+    if(!direction && ev.key!=='Home' && ev.key!=='End')return;
+    ev.preventDefault();
+    if(!ev.repeat)go(direction?current+direction:ev.key==='Home'?0:stops.length-1);
   });
-  motion.addEventListener('change',()=>track(true));
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#pose')skipIntro();
+    else go(stops.indexOf(location.hash || '#intro'));
+  });
+  window.addEventListener('resize',()=>{
+    measure();
+    paint(position);
+  });
+  motion.addEventListener('change',()=>{
+    cancelAnimationFrame(raf);
+    raf=0;
+    curtain?.cancel();
+    if(!departing)drawAt(anchors[stops[current]]);
+  });
   measure();
-  if (location.hash==='#pose' || motion.matches) buttons(true);
-  if (anchors[location.hash]) window.scrollTo(0,Math.round(anchors[location.hash]*maxScroll/end));
-  track(true);
+  if(location.hash==='#pose' || motion.matches)buttons(true);
+  current=Math.max(0,stops.indexOf(location.hash));
+  drawAt(anchors[stops[current]]);
 })();
