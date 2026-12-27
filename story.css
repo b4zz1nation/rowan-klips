@@ -8,8 +8,23 @@ body,h1,h2,p { margin:0 }
 #trip { top:calc(var(--travel) * 2) }
 #videos { top:calc(var(--travel) * 2.6) }
 #socials { top:calc(var(--travel) * 3.06) }
-#classroom { position:absolute; inset:0 0 max(66px,8vh); pointer-events:none }
-#classroom svg { display:block; width:100%; height:100%; overflow:visible }
+#social-flight { position:absolute; inset:0 0 max(66px,8vh); pointer-events:none }
+#social-flight svg { display:block; width:100%; height:100%; overflow:visible }
+#social-flight.case-open .social-account { pointer-events:visiblePainted; outline:none; touch-action:manipulation }
+.social-account[href] { cursor:pointer }
+.social-account[aria-disabled] { cursor:default }
+.social-pop,.social-rays,.social-ring { transition:transform .24s ease, opacity .2s, fill .2s, stroke .2s }
+.social-rays { opacity:0; transform:scale(.54); pointer-events:none }
+.social-account:is(:hover,:focus-visible,:active) .social-pop { transform:translateY(-5px) scale(1.05) }
+.social-account:is(:hover,:focus-visible,:active) .social-rays { opacity:1; transform:scale(1) }
+.social-account:is(:hover,:focus-visible,:active) .social-ring { stroke:#ffb72e; fill:#fffbd9 }
+.social-account:is(:hover,:focus-visible,:active) .sunbeams { animation:gold-rays 9s linear infinite }
+.social-account:is(:hover,:focus-visible,:active) text { fill:#ffde76 }
+@keyframes gold-rays { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce){
+  .social-pop,.social-rays,.social-ring { transition:none }
+  #sf-accounts .sunbeams { animation:none }
+}
 .previous-scene { position:absolute; bottom:max(3vh,calc(env(safe-area-inset-bottom) + 12px)); left:2vw; z-index:2 }
 @media(max-width:540px) {
   .previous-scene { bottom:max(2svh,env(safe-area-inset-bottom)); left:2vw }

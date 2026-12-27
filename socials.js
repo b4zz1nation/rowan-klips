@@ -1,226 +1,293 @@
-// A four-second classroom entrance followed by the three pointing poses.
+// Rowan flies in, brings the case forward, then flips the lid open.
 (() => {
   'use strict';
-  const scene = document.getElementById('classroom');
-  const part = id => scene.querySelector('#teach-'+id);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const use = ids => ids.split(' ').map(id=>'<use href="#'+id+'"/>').join('');
-  scene.innerHTML = `
+  const scene=document.getElementById('social-flight');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const use=ids=>ids.split(' ').map(id=>'<use href="#'+id+'"/>').join('');
+  const ink='#40312f';
+  const platforms=[
+    {name:'Facebook',url:'https://www.facebook.com/rowanklips',color:'#1877f2',
+      logo:'<path fill="#fff" d="M-8 32V5H-17V-6H-8V-14Q-8-31 15-27V-16Q4-18 4-11V-6H15L13 5H4V32Z"/>'},
+    {name:'YouTube',color:'#ff3436',
+      logo:'<rect x="-27" y="-19" width="54" height="38" rx="10" fill="#fff"/><path d="M-6-11L12 0-6 11Z" fill="#ff3436"/>'},
+    {name:'TikTok',color:'#19171d',
+      logo:'<use href="#note-shape" x="-3" y="-2" fill="#24f6ed"/><use href="#note-shape" x="3" y="2" fill="#ff2258"/><use href="#note-shape" fill="#fff"/>'}
+  ];
+  const rays=Array.from({length:16},(_,i)=>
+    '<path transform="rotate('+22.5*i+')" d="M-10-91L0-'+(i%2?122:139)+' 10-91Z"/>'
+  ).join('');
+  function channel({name,url,color,logo},i){
+    const tag=url?'a':'g';
+    const attrs=url?'href="'+url+'" target="_blank" rel="noopener noreferrer"':
+      'role="link" aria-disabled="true" tabindex="0"';
+    const label=url?name+' · @rowanklips':name+' · Abangan';
+    return `<${tag} class="social-account" ${attrs} aria-label="${label}"
+        transform="translate(${(i-1)*291} -199)">
+        <title>${label}</title>
+        <g class="social-pop">
+          <g class="social-rays" fill="#ffe378">
+            <circle r="149" fill="url(#sun-glow)"/>
+            <g transform="scale(1 .87)"><g class="sunbeams">${rays}</g></g>
+            <path fill="#fffbd1" d="M-107-82l6 18 17 5-17 5-6 18-6-18-17-5 17-5ZM96-105l4 13 14 5-14 4-4 14-5-14-14-4 14-5Z"/>
+          </g>
+          <circle cy="7" r="102" fill="#301a21" opacity=".55"/>
+          <circle class="social-ring" r="100" fill="#fff5ce" stroke="#382327" stroke-width="7"/>
+          <image href="rowan-profile.png" x="-91" y="-91" width="182" height="182" clip-path="url(#avatar-circle)"/>
+          <g transform="translate(75 69)">
+            <circle cy="4" r="42" fill="#362626"/>
+            <circle r="40" fill="${color}" stroke="#fff9dd" stroke-width="7"/>
+            ${logo}
+          </g>
+        </g>
+        <text y="154" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif"
+          font-weight="bold" font-size="39" fill="#fff8dc">${name}</text>
+        <rect x="-124" y="-108" width="248" height="270" rx="36" fill="transparent"/>
+      </${tag}>`;
+  }
+
+  scene.innerHTML=`
     <h2 class="visually-hidden">Sundan si Rowan!</h2>
-    <ul class="visually-hidden"><li>Facebook</li><li>YouTube</li><li>TikTok</li></ul>
-    <svg aria-hidden="true" viewBox="0 0 1560 900" focusable="false">
-      <defs><clipPath id="board-crop"><rect id="teach-crop" width="1080" height="760"/></clipPath></defs>
-      <g id="teach-board">
-        <ellipse id="teach-ground" fill="#1552b1" opacity=".48" cx="540" cy="753" rx="486" ry="13"/>
-        <g id="teach-cords" fill="none">
-          <path d="M157 27V-2800M923 27V-2800" stroke="#40312f" stroke-width="18"/>
-          <path d="M157 27V-2800M923 27V-2800" stroke="#ffc16b" stroke-width="7"/>
+    <svg viewBox="0 0 1440 1090" focusable="false" role="group" aria-label="Mga social media ni Rowan">
+      <defs>
+        <clipPath id="avatar-circle"><circle r="91"/></clipPath>
+        <path id="note-shape" d="M1-25H11Q12-14 24-13V-4Q16-4 11-9V10A16 16 0 1 1-8-6V4A6.5 6.5 0 1 0 1 10Z"/>
+        <radialGradient id="sun-glow"><stop offset=".5" stop-color="#ffcf27"/>
+          <stop offset="1" stop-color="#ffb40d" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hide" x2="0" y2="1">
+          <stop stop-color="#ffac58"/><stop offset=".46" stop-color="#dd6d3c"/><stop offset="1" stop-color="#a3452b"/>
+        </linearGradient>
+        <linearGradient id="lining" x2="0" y2="1">
+          <stop stop-color="#532d33"/><stop offset=".55" stop-color="#773b39"/><stop offset="1" stop-color="#52282c"/>
+        </linearGradient>
+        <g id="case-corner" stroke="${ink}" stroke-width="8" stroke-linejoin="round">
+          <path fill="#ffca60" d="M0 67V32Q0 0 33 0H72L69 18Q18 16 19 67Z"/>
+          <path d="M10 42Q7 8 46 8" stroke="#fff5af" stroke-width="5" fill="none"/>
+          <circle cx="54" cy="9" r="4" fill="${ink}" stroke="none"/>
         </g>
-        <image href="blackboard.svg" width="1080" height="760" clip-path="url(#board-crop)"/>
-        <g id="teach-lines" stroke="#ffe176" fill="none" stroke-linecap="round" stroke-width="7">
-          <path d="M85 532 Q210 525 346 531" pathLength="1"/>
-          <path d="M410 532 Q530 525 664 531" pathLength="1"/>
-          <path d="M768 532 Q865 525 953 531" pathLength="1"/>
+        <g id="case-clasp" stroke="${ink}" stroke-width="8">
+          <rect x="-41" y="0" width="82" height="55" rx="10" fill="#ffbd4a"/>
+          <rect x="-34" y="-12" width="68" height="43" rx="8" fill="#ffde78"/>
+          <path d="M-22-2H20" stroke="#fffbc7" stroke-width="6"/>
+          <circle cy="12" r="7" fill="${ink}" stroke="none"/>
         </g>
+      </defs>
+      <g id="sf-sky" aria-hidden="true">
+        <use id="sf-west" href="#cloud-shape"/>
+        <use id="sf-east" href="#cloud-shape"/>
+        <path id="sf-trail" stroke="#c0ddff" stroke-width="9" stroke-dasharray="27 23" fill="none" stroke-linecap="round"/>
       </g>
-      <ellipse id="teach-shadow" fill="#174c9d" rx="113" ry="14" opacity=".46"/>
-      <g id="teach-trails" fill="none" stroke="#fff5c5" stroke-width="9" stroke-linecap="round">
-        <path d="M-125-56l-6-114m30 46-4-119M139-81l10-135M109-140l5-118"/>
-      </g>
-      <g id="teach-actor" fill="#40312f">
-        <g stroke="#40312f" stroke-width="14" stroke-linecap="round" fill="none">
-          <path id="teach-leg0"/><path id="teach-leg1"/>
-        </g>
-        <use id="teach-foot0" href="#foot-left-ink"/>
-        <use id="teach-foot1" href="#foot-right-ink"/>
-        <g id="teach-body">
-          <g transform="scale(.42) translate(-356 -1093)">${use('jacket collar pocket buttons')}</g>
-          <g id="teach-head">
-            <g transform="scale(.43) translate(-344 -633)">
-              ${use('face cheeks hair face-outline')}
-              <g id="teach-eyes">${use('eyes')}</g>
-              ${use('brows mouth cap')}
+      <g id="sf-arrival">
+        <g aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+          <g id="sf-jet">
+            <use href="#paper-plane" transform="translate(-818 -342)"/>
+          </g>
+          <g id="sf-rider">
+            <ellipse rx="154" ry="18" fill="#1c4489" opacity=".23"/>
+            <g fill="none" stroke="${ink}" stroke-width="30">
+              <path id="sf-leg0"/><path id="sf-leg1"/>
+              <path id="sf-arm0"/><path id="sf-arm1"/>
+            </g>
+            <g transform="translate(-350 -1093)">${use('jacket collar pocket buttons')}</g>
+            <g id="sf-head">
+              <g transform="translate(-344 -633)">
+                ${use('face cheeks hair face-outline')}
+                <g id="sf-blink">
+                  <g id="sf-gaze">${use('eye-left-ink eye-left-glint eye-right-ink eye-right-glint')}</g>
+                  ${use('eyelid-left eyelid-right')}
+                </g>
+                ${use('brows mouth cap')}
+              </g>
             </g>
           </g>
         </g>
-        <g stroke="#40312f" stroke-width="14" stroke-linecap="round" fill="none">
-          <path id="teach-arm0"/><path id="teach-arm1"/>
+        <g id="sf-case" stroke-linejoin="round" stroke-linecap="round">
+          <g id="sf-lid">
+            <g aria-hidden="true">
+              <path d="M-106-422V-462Q-106-487-76-487H76Q106-487 106-462V-422" fill="none" stroke="${ink}" stroke-width="43"/>
+              <path d="M-106-422V-462Q-106-487-76-487H76Q106-487 106-462V-422" fill="none" stroke="#a44d32" stroke-width="19"/>
+              <path d="M-72-491H65" stroke="#ef9352" stroke-width="6"/>
+              <path fill="url(#hide)" stroke="${ink}" stroke-width="16" d="M-480 4L-486-387Q-487-434-441-434Q0-441 439-434Q487-434 486-387L480 4Z"/>
+              <path d="M-396-422Q-185-429 382-422" stroke="#ffca84" stroke-width="5" fill="none"/>
+              <path fill="url(#lining)" stroke="#4a2925" stroke-width="10" d="M-448 0L-453-378Q-454-403-427-403Q0-410 427-403Q453-403 453-378L448 0Z"/>
+              <path d="M-463-18L-469-378Q-470-418-429-418H427Q469-418 469-378L463-18" stroke-dasharray="11 11" stroke="#ffe7a1" stroke-width="4.5" fill="none"/>
+              <use href="#case-corner" transform="translate(-488 -437)"/>
+              <use href="#case-corner" transform="translate(488 -437) scale(-1 1)"/>
+              <g fill="none" stroke="#fffdf1" stroke-width="12.4" transform="translate(-259 -376) scale(.63)">
+              <path transform="translate(0 0)rotate(-3 24 40)" d="M46 10Q39 -2 22 1C1 4 -7 27 13 35C21 39 40 39 46 50C58 77 15 93 0 70"/>
+              <path transform="translate(65 1)rotate(1.5 20.5 40)" d="M2 27C2 46 -7 82 15 81C31 80 41 61 41 42M42 26Q39 62 42 79"/>
+              <path transform="translate(123 -2)rotate(-2 21 40)" d="M0 27Q3 53 1 79M2 53C6 25 38 11 41 42L42 79"/>
+              <path transform="translate(182 1.6)rotate(2 21.5 40)" d="M42 0Q39 40 42 79M41 42C33 13 0 23 0 56C0 86 28 90 40 60"/>
+              <path transform="translate(242 0)rotate(-1.5 21 40)" d="M40 28Q39 58 42 79M40 41C28 11 1 28 0 56C0 87 28 89 39 57"/>
+              <path transform="translate(301 -1.3)rotate(1 21 40)" d="M0 27Q3 53 1 79M2 53C6 25 38 11 41 42L42 79"/>
+              <path transform="translate(391 1.2)rotate(2 18 40)" d="M35 31C21 18 0 28 3 41C6 53 35 48 36 64C37 82 10 86 0 73"/>
+              <path transform="translate(444 0)rotate(-1.3 2 40)" d="M2 29L1 80M1 6L2 5"/>
+              <path transform="translate(496 1)rotate(-2 25.5 40)" d="M2 80L0 3Q47 -6 46 20C46 38 27 43 4 43M19 43Q35 59 51 79" stroke="#ffde79"/>
+              <path transform="translate(564 0)rotate(1 21 40)" d="M23 26C-3 23 -7 74 13 80C44 90 54 24 23 26Z" stroke="#ffde79"/>
+              <path transform="translate(623 1)rotate(-1.5 32 40)" d="M0 27Q4 52 13 80Q25 55 32 33Q38 63 48 80Q58 55 64 25" stroke="#ffde79"/>
+              <path transform="translate(704 -1.5)rotate(-1 21 40)" d="M40 28Q39 58 42 79M40 41C28 11 1 28 0 56C0 87 28 89 39 57" stroke="#ffde79"/>
+              <path transform="translate(763 0)rotate(2 21 40)" d="M0 27Q3 53 1 79M2 53C6 25 38 11 41 42L42 79" stroke="#ffde79"/>
+              <path transform="translate(822 0)rotate(-1.5 4.5 40)" d="M8 0Q5 26 2 54M1 78L1 80" stroke="#ffde79"/>
+             </g>
+              <path d="M-319-368l25 12m-36 9 32 3m-20 20 24-8M319-368l-25 12m36 9-32 3m20 20-24-8" stroke="#ffd46b" stroke-width="7" fill="none"/>
+            </g>
+            <g id="sf-accounts">${platforms.map(channel).join('')}</g>
+          </g>
+          <g aria-hidden="true">
+            <path d="M-481-7H481L514 49H-514Z" fill="#9c513a" stroke="${ink}" stroke-width="13"/>
+            <path d="M-445 5H445L458 27H-458Z" fill="#5a3030"/>
+            <path d="M-513 37Q0 29 513 37L512 80Q512 108 478 108Q0 115-478 108Q-512 108-512 80Z" stroke="${ink}" stroke-width="15" fill="url(#hide)"/>
+            <path d="M-478 54Q0 45 478 54" stroke="#ffbd75" stroke-width="7" fill="none"/>
+            <path d="M-475 89Q0 98 475 89" stroke-dasharray="12 11" stroke="#ffca80" stroke-width="4" fill="none"/>
+            <use href="#case-clasp" x="-318" y="28"/><use href="#case-clasp" x="318" y="28"/>
+            <rect x="-72" y="43" width="144" height="52" rx="12" stroke="${ink}" stroke-width="7" fill="#ffce67"/>
+            <path d="M-1 87C-4 68-38 86-36 56Q-9 51 0 75Q4 51 36 54Q36 76 6 78L4 87Z" fill="#89462d"/>
+            <circle cx="-54" cy="68" r="5" fill="#864b30"/><circle cx="54" cy="68" r="5" fill="#864b30"/>
+            <g id="sf-closed">
+              <path d="M-516 35L-481-28Q-477-37-451-37H451Q477-37 481-28L516 35Z" stroke="${ink}" stroke-width="14" fill="url(#hide)"/>
+              <path d="M-369-30L-395 33H-297L-278-30ZM369-30L395 33H297L278-30Z" fill="#8b432d" stroke="${ink}" stroke-width="8"/>
+            </g>
+            <circle id="sf-hand0" r="27" fill="${ink}"/><circle id="sf-hand1" r="27" fill="${ink}"/>
+          </g>
         </g>
-        <circle id="teach-hand0" r="15"/>
-        <g id="teach-stick" stroke-linecap="round" fill="none">
-          <path id="teach-rod" stroke="#362522" stroke-width="19"/>
-          <path id="teach-core" stroke="#f9bc68" stroke-width="9"/>
-          <path d="M-24 0L23 0" stroke="#663832" stroke-width="17"/>
-          <circle id="teach-tip" r="11" fill="#ff7648" stroke="#40312f" stroke-width="6"/>
-        </g>
-        <circle id="teach-hand1" r="16"/>
       </g>
-      <g id="teach-impact" stroke-linejoin="round">
-        <path fill="#ffdf66" stroke="#40312f" stroke-width="6" d="M-8-13L-49-38 -28-3 -69 20 -14 16 -4 53 14 16 55 26 31-9 65-45 20-32 12-66Z"/>
-        <path d="M-12-15l19 13 18-12-14 23-26 3z" fill="#fff"/>
-      </g>
-      <g id="teach-dust" fill="#fff7ca"></g>
     </svg>`;
   const svg=scene.querySelector('svg');
-  const board=part('board'), actor=part('actor'), shadow=part('shadow');
-  const body=part('body'), head=part('head'), eyes=part('eyes');
-  const stick=part('stick'), core=part('core'), rod=part('rod'), tip=part('tip');
-  const impact=part('impact'), trails=part('trails'), lines=[...part('lines').children];
-  const limbs=[0,1].map(i=>['leg','foot','arm','hand'].map(k=>part(k+i)));
-  const dust=Array.from({length:13},(_,i)=>{
-    const dot=document.createElementNS(svg.namespaceURI,'circle');
-    dot.setAttribute('r',3+i%4);part('dust').append(dot);return dot;
-  });
-  const PI=Math.PI, sin=Math.sin, cos=Math.cos;
+  const get=id=>scene.querySelector('#sf-'+id);
+  const arrival=get('arrival'),head=get('head'),jet=get('jet'),rider=get('rider');
+  const box=get('case'),lid=get('lid'),closed=get('closed'),accounts=get('accounts');
+  const gaze=get('gaze'),blink=get('blink'),trail=get('trail');
+  const west=get('west'),east=get('east');
+  const limbs=[0,1].map(i=>[get('leg'+i),get('arm'+i),get('hand'+i)]);
+  const set=(el,k,v)=>el.setAttribute(k,v);
+  const pose=(el,x,y,s=1,angle=0)=>set(el,'transform',`translate(${x} ${y}) rotate(${angle}) scale(${s})`);
   const mix=(a,b,t)=>a+(b-a)*t;
-  const ramp=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
-  const ease=(t,a,b)=>{const p=ramp(t,a,b);return p*p*(3-2*p)};
-  const wave=(t,a,b)=>sin(PI*ramp(t,a,b));
-  const pose=(node,command)=>node.setAttribute('transform',command);
-  const at=(node,x,y,rot=0)=>pose(node,`translate(${x} ${y}) rotate(${rot})`);
-  let compact, width, floor, boardX, boardY, height, startX, startY, edge;
-  let active=false, frame=0, start=0;
-  function measure(){
-    const ratio=scene.clientWidth/Math.max(1,scene.clientHeight);
-    compact=ratio<1.04;
-    part('crop').setAttribute('height',compact?630:760);
-    part('cords').setAttribute('display',compact?'inline':'none');
-    part('ground').setAttribute('display',compact?'none':'inline');
-    width=compact?1160:1560;
-    height=compact?1470:900;
-    floor=compact?1380:825;
-    boardX=compact?40:400;
-    boardY=compact?34:70;
-    const padY=Math.max(0,(width/ratio-height)/2);
-    edge=width+Math.max(0,(height*ratio-width)/2);
-    startX=edge-(compact?155:217);
-    startY=-padY-383;
-    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
-  }
+  const clamp=t=>Math.max(0,Math.min(1,t));
+  const ease=(t,a,b)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
+  const {sin,cos,PI}=Math;
+  let active=false,settled=false,frame,start=0,ready=false,point=null,gx=0,gy=0;
+  let compact,w,h,edgeX,edgeY,lap,bodyScale;
 
-  function draw(t) {
-    const fall=ramp(t,.04,.69), flip=ramp(t,.76,1.47);
-    const bounce=4*flip*(1-flip), squash=wave(t,.68,.81);
-    const land=wave(t,1.47,1.68);
-    const pull=ease(t,1.72,3.12);
-    const drag=wave(t,1.72,3.12);
-    const settle=wave(t,3.00,3.32);
-    const grip=ease(t,1.42,1.73)-ease(t,3.06,3.31);
-    const ready=ease(t,3.10,3.58);
-    // One anticipatory lift and one sharp strike per platform.
-    const beat=2.85, hitTime=3.76, elapsed=t-hitTime;
-    const cycle=Math.max(0,Math.floor((elapsed+1.18)/beat));
-    const phase=elapsed-cycle*beat;
-    const channel=cycle%3, before=cycle?(cycle-1)%3:0;
-    const travel=ease(phase,-1.17,-.43);
-    const focus=mix(before,channel,travel);
-    const windup=ease(phase,-.48,-.14)-ease(phase,-.14,0);
-    const recoil=wave(phase,0,.25);
-    const settleArm=elapsed<0?0:ease(phase,.34,1.17)+1-ease(phase,-1.18,-.58);
-    const shake=phase<0?0:sin(phase*76)*Math.exp(-phase*13);
-    const idle=sin(elapsed*3)*ready;
-    const reach=compact?45+257*pull:19;
-    const restX=compact?174:173;
-    const targetX=restX+focus*(compact?287:72);
-    const runX=mix(startX,restX,pull);
-    const bx=mix(edge+24,boardX,pull)-18*settle+6*shake;
-    const by=boardY+(compact?287*(1-ease(t,3.05,3.48)):0)+4*shake;
-    const x=mix(runX-14*settle,targetX,ready)-(compact?194:142)*bounce;
-    const pace=7*PI*pull;
-    const walking=cycle?wave(phase,-1.17,-.43):0;
-    const steps=2*PI*travel;
-    const stride=drag*sin(pace)-walking*sin(steps);
-    const dip=land*31+10*Math.abs(stride)-4*idle+5*recoil;
-    const hipY=floor-211+dip;
-    // Spin around a point between head and hips so the cap takes the impact.
-    const contact=floor-327;
-    const centerY=mix(startY,contact,fall*fall)+squash*52+
-      flip*(hipY-120-contact)-bounce*(compact?325:253);
-    const turn=180+180*ease(flip,.04,.97);
-    pose(actor,`translate(${x} ${centerY}) rotate(${turn}) scale(${1+.12*squash} ${1-.16*squash}) translate(0 120)`);
-    pose(board,`translate(${bx} ${by}) rotate(${shake*.6+drag*1.3} 540 700)`);
-    board.style.opacity=ease(t,1.6,1.78);
-    at(trails,x,centerY);
-    trails.style.opacity=wave(t,.1,.69);
-    pose(shadow,`translate(${x} ${floor+4}) scale(${.35+.65*fall-.52*bounce} 1)`);
-    shadow.style.opacity=.48*fall;
-    const lean=-11*drag-7*settle+5*walking+idle*2+recoil*5;
-    const angle=lean*PI/180;
-    at(body,0,0,lean);
-    at(head,-2,-194,-lean*.56-6*windup+recoil*4+idle*2-4*focus);
-    const blink=wave(phase,.53,.68);
-    pose(eyes,`translate(${21*ready*(1-settleArm)} 395) scale(1 ${1-.91*blink}) translate(0 -395)`);
-    const flying=1-ease(t,1.24,1.47);
-    for(const i of [0,1]){
-      const [leg,foot,arm,hand]=limbs[i], sign=i?1:-1;
-      const ankleX=sign*44+stride*83*sign+sign*flying*(35+24*sin(12*t+i));
-      const lift=50*Math.max(0,sign*(drag*cos(pace)+walking*cos(steps)))+flying*(18+17*sin(t*12+i));
-      const ankleY=211-dip-lift;
-      leg.setAttribute('d',`M${sign*33} -17 Q${(ankleX+sign*33)/2+lift*.83+dip} 81 ${ankleX} ${ankleY}`);
-      pose(foot,`translate(${ankleX} ${ankleY}) rotate(${lift*.56+flying*26}) scale(.4) translate(${i?-477:-296} ${i?-1699:-1704})`);
-      const sx=sign*59*cos(angle)+153*sin(angle), sy=sign*59*sin(angle)-153*cos(angle);
-      const airborne=sin(t*11+sign)*flying;
-      let hx=sign*(95+70*flying)+airborne*24, hy=4-125*flying+airborne*62;
-      if(i){
-        hx=mix(hx,bx+reach-x,grip);
-        hy=mix(hy,by+(compact?626:391)-hipY,grip);
-        hx=mix(hx,166+27*windup+7*idle,ready);
-        hy=mix(hy,(compact?-91:-126)-67*windup+6*idle-25*recoil+10*settleArm,ready);
-      }else{
-        hx=mix(hx,-60,ready);hy=mix(hy,-63,ready);
-        hx-=67*drag;hy-=95*drag;
-      }
-      const elbowX=(sx+hx)/2+sign*(i?17:52+54*ready);
-      const elbowY=(sy+hy)/2+43+ready*(i?44:22);
-      arm.setAttribute('d',`M${sx} ${sy} Q${elbowX} ${elbowY} ${hx} ${hy}`);
-      at(hand,hx,hy);
-      if(i) {
-        const tx=bx+220+320*focus+(compact?68:0);
-        const ty=by+(compact?532:435);
-        const dx=tx-x-hx,dy=ty-hipY-hy;
-        const swing=compact ? 24*windup+8*recoil+4*settleArm+idle :
-          -(29-6*focus)*windup-7*recoil-.7*settleArm+idle*.52;
-        const length=Math.hypot(dx,dy);
-        const heading=Math.atan2(dy,dx)*180/PI+swing;
-        pose(stick,`translate(${hx} ${hy}) rotate(${heading}) scale(${ready})`);
-        rod.setAttribute('d','M-24 0H'+length);
-        core.setAttribute('d','M0 0H'+length);
-        tip.setAttribute('cx',length);
-        const landing=t<1.45,age=landing?t-.69:phase;
-        const effect=ramp(age,0,.36);
-        const px=landing?startX:tx,py=landing?floor-14:ty;
-        const pop=wave(age,-.012,.205);
-        pose(impact,`translate(${px} ${py}) rotate(${-17+35*effect}) scale(${pop})`);
-        dust.forEach((dot,k)=>{
-          const a=PI*(landing?1+k/12:2*k/13),r=(53+31*(k%3))*Math.sqrt(effect);
-          at(dot,px+r*cos(a),py+r*sin(a)+24*effect*effect);
-          dot.style.opacity=age<0?0:1-effect;
-        });
+  function measure(){
+    settled=false;
+    const ratio=scene.clientWidth/Math.max(1,scene.clientHeight);
+    compact=ratio<1.02;
+    w=compact?1120:1440;
+    h=compact?1260:1090;
+    lap=compact?899:735;
+    bodyScale=compact ? .81:.665;
+    edgeX=Math.max(w,h*ratio)/2;
+    edgeY=Math.max(h,w/ratio)/2;
+    set(svg,'viewBox',`0 0 ${w} ${h}`);
+  }
+  function look(t){
+    let x=0,y=0;
+    if(point && t>0){
+      const m=blink.parentNode.getScreenCTM();
+      if(m){
+        const dx=point.x-(352*m.a+395*m.c+m.e);
+        const dy=point.y-(352*m.b+395*m.d+m.f);
+        const len=Math.max(44,Math.hypot(dx,dy));
+        x=22*dx/len;
+        y=13*dy/len;
       }
     }
-    lines.forEach((line,i)=>{
-      const amount=i===channel?ease(phase,-.02,.36):0;
-      line.style.strokeDasharray=amount+' 1';
-      line.style.opacity=amount*(1-ease(phase,1.28,1.64));
-    });
+    const amount=reduced.matches?1:.22;
+    gx+=(x-gx)*amount;gy+=(y-gy)*amount;
+    set(gaze,'transform',`translate(${gx} ${gy})`);
+    const b=reduced.matches?0:Math.max(0,1-Math.abs((t+1.36)%4.85-.09)/.09);
+    set(blink,'transform',`translate(0 378) scale(1 ${1-.95*b}) translate(0 -378)`);
+  }
+
+  function draw(t){
+    const motion=!reduced.matches;
+    const float=motion?sin(t*2.1):0;
+    const dive=ease(t,0,1.6),approach=ease(t,.72,2.63);
+    const bank=sin(PI*dive),level=sin(PI*approach);
+    const lift=ease(t,2.06,3.07);
+    const unfold=ease(t,2.88,3.66);
+    const settle=sin(PI*clamp((t-3.54)/.46));
+    const size=.155+.24*dive+.605*approach+.036*sin(PI*ease(t,2.18,2.83));
+    const x=w/2+(-.66*edgeX+bank*edgeX*.26)*(1-dive)+edgeX*.18*level;
+    const y=mix(h/2-edgeY-55,lap-92,dive)+92*approach+82*level+float*7;
+    const roll=17*bank-10*level+float*.48;
+    pose(arrival,x,y,size,roll);
+    const skyX=Math.min(edgeX,1060);
+    pose(west,w/2-skyX*.82-32-(1-approach)*115,h*.25+float*13,.87+.18*approach);
+    pose(east,w/2+skyX*.71-71+(1-approach)*150,h*(compact ? .32 : .43)-float*17,.67+.16*approach);
+    trail.style.opacity=1-ease(t,1.4,2.24);
+    if(t<2.24)set(trail,'d',`M${w/2-edgeX*.69} ${h/2-edgeY-50} Q${x-edgeX*.54} ${y-95} ${x} ${y}`);
+    pose(jet,0,5,.78+approach*.066,-2*level+float*.74);
+    pose(rider,0,0,bodyScale);
+    pose(head,0,-460+float*4,1,-.4*roll+1.6*float-5*sin(PI*lift));
+    look(t);
+    if(settled && t>=4)return;
+    settled=t>=4;
+    // Project the case from Rowan's lap toward the viewer. Hands stay on the rim.
+    const scale=mix(.31,1,lift);
+    const hinge=mix(-49,compact?202:213,lift)-10*settle;
+    pose(box,0,hinge,scale);
+    const angle=unfold*PI*.5;
+    const lidHeight=sin(angle)+.043*settle;
+    set(lid,'transform',`scale(${.99+.01*unfold} ${lidHeight})`);
+    lid.style.visibility=unfold>0?'visible':'hidden';
+    set(closed,'transform',`translate(0 -7) scale(1 ${cos(angle)}) translate(0 7)`);
+    closed.style.visibility=unfold<1?'visible':'hidden';
+    for(const [i,[leg,arm,hand]] of limbs.entries()){
+      const s=i?1:-1;
+      const kick=motion?sin(t*4.6+i*1.7)*(1-approach):0;
+      const foot=s*(120+kick*43)-37;
+      set(leg,'d',`M${s*69} -32 Q${s*148-84} 147 ${foot} ${330+kick*33}l72 -8`);
+      const hx=s*(470+8*unfold),hy=5-246*lidHeight;
+      pose(hand,hx,hy,1.06+.92*(1-lift));
+      const ax=hx*scale/bodyScale,ay=(hinge+hy*scale)/bodyScale;
+      set(arm,'d',`M${s*117} -402 Q${ax+s*(126+135*lift)} ${ay-184-184*unfold} ${ax} ${ay}`);
+    }
+    const interactive=t>=3.56;
+    if(ready!==interactive || t===0){
+      ready=interactive;
+      scene.classList.toggle('case-open',ready);
+      accounts.style.visibility=ready?'visible':'hidden';
+    }
+    accounts.style.opacity=ease(t,3.56,3.86);
+    for(let i=0;i<3;i++){
+      const reveal=ease(t,3.56+.07*i,3.86+.07*i);
+      const pop=1-(1-reveal)**3+.14*sin(PI*reveal);
+      pose(accounts.children[i],(i-1)*291,-199+(1-reveal)*46,pop);
+    }
   }
   function tick(now){
-    draw(motion.matches?4.28:Math.max(0,(now-start)/1000));
-    if(active && !motion.matches) frame=requestAnimationFrame(tick);
+    if(!active)return;
+    draw(reduced.matches?4:Math.max(0,(now-start)/1000));
+    if(!reduced.matches)frame=requestAnimationFrame(tick);
   }
   function show(on){
     if(active===on)return;
     active=on;
     scene.hidden=!on;
     cancelAnimationFrame(frame);
-    if(on){measure();start=performance.now();tick(start);}
+    if(on){
+      measure();
+      start=performance.now();
+      tick(start);
+    }else{
+      point=null;gx=gy=0;
+    }
   }
-  motion.addEventListener('change',()=>{
+  function aim(p){point=p;if(active&&reduced.matches)look(4)}
+  function follow(e){if(active)aim({x:e.clientX,y:e.clientY})}
+  window.addEventListener('pointermove',follow,{passive:true});
+  window.addEventListener('pointerdown',follow,{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>aim(null));
+  window.addEventListener('blur',()=>aim(null));
+  accounts.addEventListener('focusin',e=>{
+    const bounds=e.target.getBoundingClientRect();
+    aim({x:bounds.left+bounds.width/2,y:bounds.top+bounds.height/2});
+  });
+  accounts.addEventListener('focusout',()=>aim(null));
+  window.addEventListener('resize',()=>{if(active){measure();if(reduced.matches)draw(4)}});
+  reduced.addEventListener('change',()=>{
     cancelAnimationFrame(frame);
-    if(active) tick(performance.now());
+    if(active){start=performance.now()-4000;tick(performance.now())}
   });
-  window.addEventListener('resize',()=>{
-    if(active){measure();if(motion.matches)draw(4.28);}
-  });
-  window.rowanTeacher={show};
+  window.rowanSocials={show};
 })();
