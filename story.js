@@ -20,8 +20,10 @@
   const exitPoint = .747;
   const flight = $('#flight'), gallery = $('#gallery');
   const toTrip = $('#meet-trip'), toVideos = $('#meet-videos');
-  const end=2.6;
-  const anchors={'#intro':0, '#pose':0, '#about':1.1, '#trip':2, '#videos':end};
+  const toSocials=$('#meet-socials'), previousVideos=$('#return-videos');
+  const end=3.06, classroomStart=2.75;
+  const anchors={'#intro':0, '#pose':0, '#about':1.1, '#trip':2, '#videos':2.6, '#socials':end};
+  let teaching=false, curtain;
   const scatter=[[-1,-1,-64],[.8,1,77],[.35,-1,53],[-.6,1,-93],[1,-.5,86]];
   const pieces=[...title.children].reverse().map(el=>({
     el, original:el.getAttribute('transform'), pivot:el.getAttribute('transform').split(')')[0]+')'
@@ -141,7 +143,6 @@
       hero.scrub(Math.min(1,p/exitPoint));
       started = !atTop;
     }
-    previous=p;
     const amount = clamp((p-exitPoint)/(1-exitPoint));
     const fade = ease(amount,.02,.79);
     const text = ease(amount,.08,.91);
@@ -149,11 +150,27 @@
     controls.style.opacity = 1-ease(p,0,.055);
     const aboutCue=ease(amount,.8,1)*(1-ease(scatterAt,0,.1));
     const flightCue=ease(airborne,.89,1)*(1-ease(leaving,0,.13));
-    const revealed=ease(leaving,.47,.98);
+    const inClass=value>=classroomStart;
+    if (teaching!==inClass){
+      curtain?.cancel();
+      if (previous>=0 && !motion.matches && value>=2.5) {
+        const cards=[
+          {opacity:1,visibility:'visible',transform:'translateY(0)'},
+          {opacity:0,visibility:'visible',transform:'translateY(-45vh) scale(.83)'}
+        ];
+        curtain=gallery.animate(inClass?cards:cards.reverse(),{duration:330,easing:'ease-in-out'});
+      }
+      teaching=inClass;
+      window.rowanTeacher.show(inClass);
+    }
+    previous=p;
+    const revealed=inClass ? 0 : ease(leaving,.47,.98);
     cue(toTrip,aboutCue);
     cue(toVideos,flightCue);
-    cue(back,Math.max(aboutCue,flightCue,ease(revealed,.75,1)));
-    back.classList.toggle('side',leaving<.55);
+    cue(toSocials,ease(revealed,.75,1));
+    cue(previousVideos,inClass?1:0);
+    cue(back,inClass?1:Math.max(aboutCue,flightCue,ease(revealed,.75,1)));
+    back.classList.toggle('side',!inClass);
     bio.setAttribute('aria-hidden', amount<.7 || scatterAt>.24?'true':'false');
     bio.style.visibility = amount>0 && scatterAt<.57?'visible':'hidden';
     setLoop(amount>.01 && scatterAt<.47);
@@ -201,7 +218,7 @@
     last=now;
     const delta=desired-position;
     // Smooth wheel detents and let a single anchor click play the whole scene.
-    const speed=position<1 ? 3540 :
+    const speed=position>=2.6 ? 670 : position<1 ? 3540 :
       delta>0 && position>=flightStart && position<flightEnd ? flightRate :
       delta>0 && position>=2.12 ? 3470 : 2370;
     const limit=dt/speed;
@@ -212,8 +229,8 @@
   }
   function track(immediate=false) {
     desired = end*clamp(window.scrollY/maxScroll);
-    if (motion.matches) desired=desired<.6?0:desired<1.55?1.1:desired<2.36?2:end;
-    const active=desired>=2.58 ? '#videos' :
+    if (motion.matches) desired=desired<.6?0:desired<1.55?1.1:desired<2.36?2:desired<classroomStart?2.6:end;
+    const active=desired>=classroomStart ? '#socials' : desired>=2.58 ? '#videos' :
       desired>=1.89 && desired<=2.12 ? '#trip' :
       desired>=1 && desired<=1.2 ? '#about' :
       desired===0 && location.hash && location.hash!=='#pose' ? '#intro' : null;
@@ -259,10 +276,10 @@
     arriving?.cancel();
     const target = anchors[hash] ?? 0;
     window.scrollTo({top:Math.round(target*maxScroll/end),behavior:'instant'});
-    track(hash==='#pose');
+    track(hash==='#pose' || hash==='#socials' || (teaching && hash==='#videos'));
     if(hash==='#pose') {hero.finish();buttons(true);}
   }
-  [skip,explore,back,toTrip,toVideos].forEach(link=>link.addEventListener('click',ev=>{
+  [skip,explore,back,toTrip,toVideos,toSocials,previousVideos].forEach(link=>link.addEventListener('click',ev=>{
     if(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
     jump(link.hash);

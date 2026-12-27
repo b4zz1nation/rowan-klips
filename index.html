@@ -13,7 +13,8 @@
   <meta property="og:image:alt" content="Si Rowan sa tabi ng pulang pinto sa gitna ng palayan">
   <link rel="icon" href="rowan-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="story.css?v=14">
+  <link rel="stylesheet" href="story.css?v=15">
+  <link rel="preload" href="blackboard.svg" as="image">
   <link rel="stylesheet" href="reels.css?v=14">
 </head>
 <body>
@@ -73,6 +74,9 @@
       </section>
       <section id="flight" aria-hidden="true" aria-label="Mga Trip ni Rowan"></section>
       <section id="gallery" aria-label="Mga video ni Rowan" aria-hidden="true" inert></section>
+      <section id="classroom" aria-label="Sundan si Rowan" hidden></section>
+      <a class="control onward" id="meet-socials" href="#socials" hidden>Sundan si Rowan<svg aria-hidden="true" viewBox="0 0 28 32"><path d="m4 3 10 7L24 3"/><path d="m4 12 10 7 10-7"/><path d="m4 21 10 7 10-7"/></svg></a>
+      <a class="control previous-scene" id="return-videos" href="#videos" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H4m8-8-8 8 8 8"/></svg>Mga video</a>
       <a class="control onward" id="meet-trip" href="#trip" hidden>Mga Trip ni Rowan<svg aria-hidden="true" viewBox="0 0 28 32"><path d="m4 3 10 7L24 3"/><path d="m4 12 10 7 10-7"/><path d="m4 21 10 7 10-7"/></svg></a>
       <a class="control onward" id="meet-videos" href="#videos" hidden>Mga video<svg aria-hidden="true" viewBox="0 0 28 32"><path d="m4 3 10 7L24 3"/><path d="m4 12 10 7 10-7"/><path d="m4 21 10 7 10-7"/></svg></a>
       <nav class="controls" aria-label="Animation">
@@ -85,11 +89,13 @@
     <div class="stop" id="about" aria-hidden="true"></div>
     <div class="stop" id="trip" aria-hidden="true"></div>
     <div class="stop" id="videos" aria-hidden="true"></div>
+    <div class="stop" id="socials" aria-hidden="true"></div>
   </main>
   <script src="hero.js?v=14"></script>
   <script src="flight.js?v=14"></script>
   <script src="episodes.js?v=13"></script>
   <script src="reels.js?v=14"></script>
-  <script src="story.js?v=14"></script>
+  <script src="socials.js?v=15"></script>
+  <script src="story.js?v=15"></script>
 </body>
 </html>
